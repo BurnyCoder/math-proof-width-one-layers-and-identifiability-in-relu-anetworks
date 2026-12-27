@@ -1,0 +1,77 @@
+Verification log for WidthOne
+27 December 2026
+
+A clean extraction of the source archive was built with warnings treated as
+errors. Lake used local copies of the dependencies pinned in the manifest
+through its --packages option. The Mathlib revision for v4.19.0 is
+c44e0c8ee63ca166450922a373c7409c5d26b00b.
+
+The log below contains version information, the build and axiom reports,
+definition and theorem checks, replay in a fresh Lean environment with the
+external imports, and SHA-256 digests of the three Lean files.
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+ℹ [1720/1721] Built WidthOne
+info: ././././WidthOne.lean:798:0: 'WidthOne.real_family_in_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:799:0: 'WidthOne.conjecture_one_part_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:800:0: 'WidthOne.neg_conjecture_one_part_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:801:0: 'WidthOne.pair_no_identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:802:0: 'WidthOne.Ramp.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:803:0: 'WidthOne.Ramp.two_can_be_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+def WidthOne.Layer.Rel : {m n : ℕ} → Change m → Change n → Layer m n → Layer m n → Prop :=
+fun {m n} g t A B =>
+  (∀ (i : Fin n) (j : Fin m), B.W i j * g.s j = t.s i * A.W (t.perm i) (g.perm j)) ∧
+    ∀ (i : Fin n), B.b i = t.s i * A.b (t.perm i)
+def WidthOne.symmetry : (m : ℕ) → (h : List ℕ) → (n : ℕ) → Setoid (Net m h n) :=
+fun m h n => { r := Relation.EqvGen (Related (unchanged m)), iseqv := ⋯ }
+def WidthOne.fiber : {m n : ℕ} → {h : List ℕ} → Net m h n → Set (Orbit m h n) :=
+fun {m n} {h} p => {q | qRealize q = realize p}
+def WidthOne.Identifiable : {m n : ℕ} → {h : List ℕ} → Net m h n → Prop :=
+fun {m n} {h} p => ∀ (q : Net m h n), realize q = realize p → orbit q = orbit p
+def WidthOne.FinitelyIdentifiable : {m n : ℕ} → {h : List ℕ} → Net m h n → Prop :=
+fun {m n} {h} p => (fiber p).Finite
+def WidthOne.Valid : ℕ → List ℕ → ℕ → Prop :=
+fun m h n => 0 < m ∧ 0 < n ∧ ∀ j ∈ h, 0 < j
+@real_family_in_fiber : ∀ {m n : Nat} (front back : List Nat)
+  (p :
+    Net m
+      (@HAppend.hAppend (List Nat) (List Nat) (List Nat) (@instHAppendOfAppend (List Nat) (@List.instAppend Nat)) front
+        (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+          (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+            (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1)) back))))
+      n),
+  ∃ F,
+    @Function.Injective Real
+      (@Set.Elem
+        (Orbit m
+          (@HAppend.hAppend (List Nat) (List Nat) (List Nat) (@instHAppendOfAppend (List Nat) (@List.instAppend Nat))
+            front
+            (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+              (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+                (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1)) back))))
+          n)
+        (@fiber m n
+          (@HAppend.hAppend (List Nat) (List Nat) (List Nat) (@instHAppendOfAppend (List Nat) (@List.instAppend Nat))
+            front
+            (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+              (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+                (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1)) back))))
+          p))
+      F
+conjecture_one_part_one : ∃ m h n, Valid m h n ∧ 1 ∈ m :: h ∧ ∀ (p : Net m h n), ¬Identifiable p
+neg_conjecture_one_part_two : ¬∀ (m : ℕ) (h : List ℕ) (n : ℕ), Valid m h n → ∃ p, FinitelyIdentifiable p
+@pair_no_identifiable : ∀ {m n : ℕ} (front back : List ℕ) (p : Net m (front ++ 1 :: 1 :: back) n), ¬Identifiable p
+Ramp.exactly_two : fiber Ramp.left = {orbit Ramp.left, orbit Ramp.right} ∧ orbit Ramp.left ≠ orbit Ramp.right
+Ramp.two_can_be_finite : FinitelyIdentifiable Ramp.left
+WidthOne: replayed 170 declarations
+confirmed WidthOne.real_family_in_fiber
+confirmed WidthOne.conjecture_one_part_one
+confirmed WidthOne.neg_conjecture_one_part_two
+confirmed WidthOne.pair_no_identifiable
+confirmed WidthOne.Ramp.exactly_two
+confirmed WidthOne.Ramp.two_can_be_finite
+c0d9287cdaa47a3b91eae4a1d4edcebd354f418cd19e56f07a23b13530dba804  WidthOne.lean
+fd114013eb38c8346fed551642b0108d266097f7ceff020d7e22406f2cc4d22b  Replay.lean
+79913d8d96d18e26ab2a91035e0ddc908bbc8e62281e9cd8cb4895a71105d002  Statements.lean
