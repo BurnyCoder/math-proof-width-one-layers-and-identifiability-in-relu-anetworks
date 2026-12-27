@@ -1,6 +1,6 @@
 name = "widthone"
 version = "1.0.0"
-defaultTargets = ["WidthOne"]
+defaultTargets = ["WidthOne", "AuditBridge", "LinearReadout"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,12 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "WidthOne"
+
+[[lean_lib]]
+name = "ScalarAudit"
+
+[[lean_lib]]
+name = "AuditBridge"
+
+[[lean_lib]]
+name = "LinearReadout"

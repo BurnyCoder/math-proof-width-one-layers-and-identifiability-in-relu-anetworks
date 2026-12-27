@@ -1,0 +1,232 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+ℹ [1720/1726] Built ScalarAudit
+info: ././././ScalarAudit.lean:123:0: 'ScalarAudit.outputBiasFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1721/1726] Built WidthOne
+info: ././././WidthOne.lean:798:0: 'WidthOne.real_family_in_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:799:0: 'WidthOne.conjecture_one_part_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:800:0: 'WidthOne.neg_conjecture_one_part_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:801:0: 'WidthOne.pair_no_identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:802:0: 'WidthOne.Ramp.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././WidthOne.lean:803:0: 'WidthOne.Ramp.two_can_be_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1723/1726] Built AuditBridge
+info: ././././AuditBridge.lean:83:0: 'AuditBridge.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././AuditBridge.lean:84:0: 'AuditBridge.answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1725/1726] Built LinearReadout
+info: ././././LinearReadout.lean:61:0: 'LinearReadout.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LinearReadout.lean:62:0: 'LinearReadout.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././LinearReadout.lean:63:0: 'LinearReadout.no_transitive_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+def WidthOne.Layer.Rel : {m n : ℕ} → Change m → Change n → Layer m n → Layer m n → Prop :=
+fun {m n} g t A B =>
+  (∀ (i : Fin n) (j : Fin m), B.W i j * g.s j = t.s i * A.W (t.perm i) (g.perm j)) ∧
+    ∀ (i : Fin n), B.b i = t.s i * A.b (t.perm i)
+def WidthOne.symmetry : (m : ℕ) → (h : List ℕ) → (n : ℕ) → Setoid (Net m h n) :=
+fun m h n => { r := Relation.EqvGen (Related (unchanged m)), iseqv := ⋯ }
+def WidthOne.fiber : {m n : ℕ} → {h : List ℕ} → Net m h n → Set (Orbit m h n) :=
+fun {m n} {h} p => {q | qRealize q = realize p}
+def WidthOne.Identifiable : {m n : ℕ} → {h : List ℕ} → Net m h n → Prop :=
+fun {m n} {h} p => ∀ (q : Net m h n), realize q = realize p → orbit q = orbit p
+def WidthOne.FinitelyIdentifiable : {m n : ℕ} → {h : List ℕ} → Net m h n → Prop :=
+fun {m n} {h} p => (fiber p).Finite
+def WidthOne.Valid : ℕ → List ℕ → ℕ → Prop :=
+fun m h n => 0 < m ∧ 0 < n ∧ ∀ j ∈ h, 0 < j
+@real_family_in_fiber : ∀ {m n : Nat} (front back : List Nat)
+  (p :
+    Net m
+      (@HAppend.hAppend (List Nat) (List Nat) (List Nat) (@instHAppendOfAppend (List Nat) (@List.instAppend Nat)) front
+        (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+          (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+            (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1)) back))))
+      n),
+  ∃ F,
+    @Function.Injective Real
+      (@Set.Elem
+        (Orbit m
+          (@HAppend.hAppend (List Nat) (List Nat) (List Nat) (@instHAppendOfAppend (List Nat) (@List.instAppend Nat))
+            front
+            (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+              (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+                (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1)) back))))
+          n)
+        (@fiber m n
+          (@HAppend.hAppend (List Nat) (List Nat) (List Nat) (@instHAppendOfAppend (List Nat) (@List.instAppend Nat))
+            front
+            (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+              (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1))
+                (@List.cons Nat (@OfNat.ofNat Nat 1 (instOfNatNat 1)) back))))
+          p))
+      F
+conjecture_one_part_one : ∃ m h n, Valid m h n ∧ 1 ∈ m :: h ∧ ∀ (p : Net m h n), ¬Identifiable p
+neg_conjecture_one_part_two : ¬∀ (m : ℕ) (h : List ℕ) (n : ℕ), Valid m h n → ∃ p, FinitelyIdentifiable p
+@pair_no_identifiable : ∀ {m n : ℕ} (front back : List ℕ) (p : Net m (front ++ 1 :: 1 :: back) n), ¬Identifiable p
+Ramp.exactly_two : fiber Ramp.left = {orbit Ramp.left, orbit Ramp.right} ∧ orbit Ramp.left ≠ orbit Ramp.right
+Ramp.two_can_be_finite : FinitelyIdentifiable Ramp.left
+WidthOne: replayed 170 declarations
+confirmed WidthOne.real_family_in_fiber
+confirmed WidthOne.conjecture_one_part_one
+confirmed WidthOne.neg_conjecture_one_part_two
+confirmed WidthOne.pair_no_identifiable
+confirmed WidthOne.Ramp.exactly_two
+confirmed WidthOne.Ramp.two_can_be_finite
+c0d9287cdaa47a3b91eae4a1d4edcebd354f418cd19e56f07a23b13530dba804  WidthOne.lean
+fd114013eb38c8346fed551642b0108d266097f7ceff020d7e22406f2cc4d22b  Replay.lean
+79913d8d96d18e26ab2a91035e0ddc908bbc8e62281e9cd8cb4895a71105d002  Statements.lean
+7cff785c1ae6184145f7b5be3b878530a0bf01a56684cbb775650edab3cce78f  ScalarAudit.lean
+a0281b2a5e8ca4cb2af0f3784987dbd4139b4daad3316a8a7b531e9ff608ae87  AuditBridge.lean
+5b2f74d3dd132d8d69979f8cd83f142898300fef96aac41d3c46798462a718be  LinearReadout.lean
+Exporting WidthOne and checking the selected theorems with Nanoda
+Found all 6 requested theorem bodies and exactly three permitted axioms.
+theorem WidthOne.real_family_in_fiber :
+  forall {m n : Nat} (front back : List Nat)
+    (p :
+      WidthOne.Net m
+        (HAppend.hAppend front (List.cons (OfNat.ofNat 1) (List.cons (OfNat.ofNat 1) (List.cons (OfNat.ofNat 1) back))))
+        n),
+  Exists (fun (F : Real → Set.Elem (WidthOne.fiber p)) => Function.Injective F) :=
+  _
+
+theorem WidthOne.conjecture_one_part_one :
+  Exists
+    (fun (m : Nat) =>
+    Exists
+      (fun (h : List Nat) =>
+      Exists
+        (fun (n : Nat) =>
+        And (WidthOne.Valid m h n)
+          (And (Membership.mem (List.cons m h) (OfNat.ofNat 1))
+            (forall (p : WidthOne.Net m h n), Not (WidthOne.Identifiable p)))))) :=
+  _
+
+theorem WidthOne.neg_conjecture_one_part_two :
+  Not
+    (forall (m : Nat) (h : List Nat) (n : Nat),
+    WidthOne.Valid m h n → Exists (fun (p : WidthOne.Net m h n) => WidthOne.FinitelyIdentifiable p)) :=
+  _
+
+theorem WidthOne.pair_no_identifiable :
+  forall {m n : Nat} (front back : List Nat)
+    (p : WidthOne.Net m (HAppend.hAppend front (List.cons (OfNat.ofNat 1) (List.cons (OfNat.ofNat 1) back))) n),
+  Not (WidthOne.Identifiable p) :=
+  _
+
+theorem WidthOne.Ramp.exactly_two :
+  And
+    (Eq (WidthOne.fiber WidthOne.Ramp.left)
+      (Insert.insert (WidthOne.orbit WidthOne.Ramp.left) (Singleton.singleton (WidthOne.orbit WidthOne.Ramp.right))))
+    (Ne (WidthOne.orbit WidthOne.Ramp.left) (WidthOne.orbit WidthOne.Ramp.right)) :=
+  _
+
+theorem WidthOne.Ramp.two_can_be_finite : WidthOne.FinitelyIdentifiable WidthOne.Ramp.left := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 13189 declarations with no errors
+Negative control passed. Nanoda rejected the substituted sort in WidthOne.neg_conjecture_one_part_two.
+Exporting AuditBridge and checking the selected theorems with Nanoda
+Found all 3 requested theorem bodies and exactly three permitted axioms.
+Original project definitions and theorems in the alternative export:
+  def WidthOne.Change.apply
+  def WidthOne.Change.perm
+  def WidthOne.Change.s
+  def WidthOne.FinitelyIdentifiable
+  def WidthOne.Identifiable
+  def WidthOne.Layer.Rel
+  def WidthOne.Layer.W
+  def WidthOne.Layer.act
+  def WidthOne.Layer.aff
+  def WidthOne.Layer.b
+  def WidthOne.Net
+  def WidthOne.Net.match_1
+  def WidthOne.Orbit
+  def WidthOne.R
+  def WidthOne.Related
+  def WidthOne.Related.match_1
+  def WidthOne.Valid
+  def WidthOne.Vec
+  def WidthOne.fiber
+  def WidthOne.orbit
+  def WidthOne.qRealize
+  def WidthOne.realize
+  def WidthOne.realize.match_1
+  def WidthOne.symmetry
+  def WidthOne.unchanged
+  thm WidthOne.Change.pos
+  thm WidthOne.Layer.Rel.act
+  thm WidthOne.Layer.Rel.aff
+  thm WidthOne.R_scale
+  thm WidthOne.Related.eq_1
+  thm WidthOne.Related.eq_2
+  thm WidthOne.invariant
+  thm WidthOne.qRealize._proof_3
+  thm WidthOne.realize.eq_2
+  thm WidthOne.related_realize
+  thm WidthOne.symmetry._proof_2
+  thm WidthOne.unchanged._proof_1
+  thm WidthOne.unchanged_apply
+theorem ScalarAudit.outputBiasFamily (p : ScalarAudit.Parameters) :
+  Exists
+    (fun (f : Real → ScalarAudit.Parameters) =>
+    And (forall (t : Real), Eq (ScalarAudit.eval (f t)) (ScalarAudit.eval p))
+      (Function.Injective (fun (t : Real) => ScalarAudit.Parameters.b₄ (f t)))) :=
+  _
+
+theorem AuditBridge.family (p : AuditBridge.Witness) :
+  Exists (fun (F : Real → Set.Elem (WidthOne.fiber p)) => Function.Injective F) :=
+  _
+
+theorem AuditBridge.answers :
+  And
+    (Exists
+      (fun (m : Nat) =>
+      Exists
+        (fun (h : List Nat) =>
+        Exists
+          (fun (n : Nat) =>
+          And (WidthOne.Valid m h n)
+            (And (Membership.mem (List.cons m h) (OfNat.ofNat 1))
+              (forall (p : WidthOne.Net m h n), Not (WidthOne.Identifiable p)))))))
+    (Not
+      (forall (m : Nat) (h : List Nat) (n : Nat),
+      WidthOne.Valid m h n → Exists (fun (p : WidthOne.Net m h n) => WidthOne.FinitelyIdentifiable p))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 13119 declarations with no errors
+Exporting LinearReadout and checking the selected theorems with Nanoda
+Found all 3 requested theorem bodies and exactly three permitted axioms.
+theorem LinearReadout.agrees (p : LinearReadout.Model) (x : WidthOne.Vec (OfNat.ofNat 1)) :
+  Eq (WidthOne.realize (LinearReadout.embed p) x (OfNat.ofNat 0)) (LinearReadout.eval p x) :=
+  _
+
+theorem LinearReadout.family (p : LinearReadout.Model) :
+  Exists
+    (fun (f : Real → LinearReadout.Model) =>
+    And
+      (forall (t : Real), And (Eq (Prod.snd (f t)) (Prod.snd p)) (Eq (LinearReadout.eval (f t)) (LinearReadout.eval p)))
+      (Function.Injective (fun (t : Real) => WidthOne.orbit (LinearReadout.embed (f t))))) :=
+  _
+
+theorem LinearReadout.no_transitive_fiber (p : LinearReadout.Model) :
+  Not
+    (forall (q r : LinearReadout.Model),
+    Eq (LinearReadout.eval q) (LinearReadout.eval p) → Eq (LinearReadout.eval r) (LinearReadout.eval p) → Eq
+      (WidthOne.orbit (LinearReadout.embed q)) (WidthOne.orbit (LinearReadout.embed r))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 13005 declarations with no errors

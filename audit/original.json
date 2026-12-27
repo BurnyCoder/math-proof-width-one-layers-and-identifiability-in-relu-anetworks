@@ -1,0 +1,23 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_to_stdout": true,
+  "unknown_pp_declar_hard_error": true,
+  "print_axioms": true,
+  "pp_declars": [
+    "WidthOne.real_family_in_fiber",
+    "WidthOne.conjecture_one_part_one",
+    "WidthOne.neg_conjecture_one_part_two",
+    "WidthOne.pair_no_identifiable",
+    "WidthOne.Ramp.exactly_two",
+    "WidthOne.Ramp.two_can_be_finite"
+  ]
+}
